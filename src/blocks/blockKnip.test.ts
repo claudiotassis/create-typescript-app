@@ -416,6 +416,23 @@ export default {
 			expect(actual).toEqual({ ignoreDependencies });
 		});
 
+		it("returns ignoreDependencies when knip.jsonc contains JSONC settings", () => {
+			const ignoreDependencies = ["a", "b", "c"];
+
+			const actual = testIntake(blockKnip, {
+				files: {
+					"knip.jsonc": [
+						`{
+							// Preserve project-specific dependency exclusions.
+							"ignoreDependencies": ${JSON.stringify(ignoreDependencies)},
+						}`,
+					],
+				},
+			});
+
+			expect(actual).toEqual({ ignoreDependencies });
+		});
+
 		it("returns ignore when knip.config.ts exists and contains ignore", () => {
 			const ignore = ["src/fixtures/**"];
 
